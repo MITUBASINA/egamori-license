@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成AI利用規約メーカー</title>
+<meta name="description" content="作品を生成AIで利用することについて、項目ごとに○×△を選ぶだけで規約の画像・PDF・テキストを作れます。入力内容は外部に送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="生成AI利用規約メーカー">
+<meta property="og:description" content="項目ごとに○×△を選ぶだけで、生成AIでの利用に関する規約の画像・PDF・テキストを作れます。">
+<meta property="og:url" content="https://mitubasina.github.io/ai-license-maker/">
+<meta property="og:image" content="https://mitubasina.github.io/ai-license-maker/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0;font-family:"Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans",Meiryo,sans-serif;color:#222;background:#fff;font-size:15px;line-height:1.6}
+header{border-bottom:1px solid #ccc;padding:14px 24px}
+header h1{font-size:20px;margin:0}
+header p{margin:4px 0 0;color:#555;font-size:13.5px}
+.wrap{display:flex;gap:28px;padding:8px 24px 24px;align-items:flex-start}
+form{flex:0 0 580px}
+.pv{flex:1;min-width:0;position:sticky;top:0;max-height:100vh;overflow:auto;padding-top:16px}
+.pv p{margin:0 0 4px;font-size:13px;color:#555}
+.pv canvas{width:100%;border:1px solid #bbb;display:block;margin-bottom:18px}
+h2{font-size:16px;border-bottom:1px solid #222;padding-bottom:2px;margin:24px 0 10px}
+label{display:block;margin:8px 0;font-size:13.5px;color:#444}
+input,select,textarea{font:inherit;color:#222}
+label input,label textarea,#txt{display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:5px 7px;border:1px solid #aaa;border-radius:2px}
+textarea{height:64px;resize:vertical}
+.two{display:flex;gap:12px}.two label{flex:1}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{border:1px solid #ccc;padding:4px 6px}
+th{background:#eee;text-align:left;font-weight:normal}
+td:nth-child(2){text-align:center;width:52px}
+td:last-child{width:40%}
+td select{font-size:15px}
+td input{width:100%;box-sizing:border-box;border:1px solid #ccc;padding:3px 5px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:14px;padding:6px 14px;border:1px solid #888;background:#f6f6f6;border-radius:2px;cursor:pointer}
+button:hover{background:#e8e8e8}
+#msg{font-size:13px;color:#2a6b2a}
+ul{padding-left:1.3em;font-size:13.5px;color:#444}
+details{margin-top:12px;font-size:13.5px}
+#txt{height:220px;font-size:13px}
+@media (max-width:1000px){.wrap{flex-direction:column}form{flex:none;width:100%}.pv{position:static;max-height:none;width:100%}}
+</style></head><body>
+<header><h1>生成AI利用規約メーカー</h1><p>作品を生成AIで利用することについて、項目ごとに可否を選んで、規約の画像とテキストを作れます。</p></header>
+<div class="wrap">
+<form id="f" autocomplete="off">
+<h2>1. 基本情報</h2>
+<label>規約のタイトル<input data-k="title"></label>
+<label>権利者（作家名）<input data-k="name" placeholder="例：山田花子"></label>
+<label>連絡先<input data-k="contact" placeholder="例：X @example / メールアドレス"></label>
+<label>対象作品<textarea data-k="target"></textarea></label>
+<div class="two"><label>制定日<input type="date" data-k="date"></label><label>版<input data-k="version"></label></div>
+<label>規約全文を掲載するURL（任意。画像だけが転載されたときの参照先になります）<input data-k="url" placeholder="https://"></label>
+<h2>2. 項目ごとの可否</h2>
+<table id="items"></table>
+<h2>3. 特記事項</h2>
+<label>個別に許諾した内容や、作品ごとの例外など（空欄なら「なし」）<textarea data-k="special"></textarea></label>
+<h2>4. 書き出し</h2>
+<div class="btns"><button type="button" id="dl1">1枚目をPNGで保存</button><button type="button" id="dl2">2枚目をPNGで保存</button><button type="button" id="pdf">PDFで保存（A4・2ページ）</button><button type="button" id="cp">テキストをコピー</button><button type="button" id="rs">初期値に戻す</button><span id="msg"></span></div>
+<details><summary>テキスト版を表示</summary><textarea id="txt" readonly></textarea></details>
+<h2>使うときの注意</h2>
+<ul>
+<li>SNSに載せるだけでは、規約は主に「意思表示」として働きます。販売ページや依頼の受付ページに載せる（またはリンクする）と、購入者・依頼者との約束として扱いやすくなります。</li>
+<li>日本の著作権法では、AI学習のための利用は原則として認められています（第30条の4）。この規約は法令で認められた利用を止めるものではなく、その点も規約内に書いています。</li>
+<li>投稿先サービスの利用規約でAI学習などを許諾している場合、この規約で上書きすることはできません。</li>
+<li>入力内容はこのブラウザ内にだけ保存され、外部には送信されません。</li>
+<li>このページは法的助言ではありません。商用で本格的に運用する場合は専門家に確認してください。</li>
+</ul>
+</form>
+<div class="pv"><p>プレビュー（1枚目）</p><canvas id="c1"></canvas><p>プレビュー（2枚目）</p><canvas id="c2"></canvas></div>
+</div>
+<footer style="border-top:1px solid #ccc;padding:12px 24px;font-size:13px;color:#555">作成：MITUBASINA（<a href="https://github.com/MITUBASINA/ai-license-maker/issues" style="color:#555">不具合のご報告・ご意見はこちら</a>）。このツールで作った規約は、自由に使っていただいて構いません（クレジット表記は不要です）。</footer>
+<script>
+const ITEMS=[
+ ["A. 生成を目的としたAIへの入力",[
+  ["a1","追加学習のデータとしての使用","×","LoRA等。作成したモデルの配布・公開も不可"],
+  ["a2","image to image・動画化・3D化等の変換元としての使用","×","inpaint等の部分的な使用を含む"],
+  ["a3","スタイル参照・キャラクター参照としての入力","×","IP-Adapter、参照画像機能等"],
+  ["a4","対話型AIに添付し、画像生成や絵柄の模倣を指示","×","アプリに組み込まれたAI機能を含む"],
+  ["a5","作品から生成用のプロンプト・絵柄の説明文を作らせる","×","タグ抽出ツール等を含む"],
+  ["a6","AIで加工したものの公開","×","自動着色、線画抽出、高画質化等"]]],
+ ["B. 名前・学習済みモデルによる再現",[
+  ["b1","作家名・作品名・キャラクター名を指定した再現","×","別名・略称・タグ名、名前を伏せた特徴の記述を含む"],
+  ["b2","本作品を学習したモデル・LoRAの使用","×","第三者が作成・配布したものを含む"]]],
+ ["C. 生成物の扱い",[
+  ["c1","A・Bの方法で生成したものの公開・配布","×","加筆・トレース・一部使用したものを含む"],
+  ["c2","同上の販売・商用利用","×","有償依頼の納品を含む"],
+  ["c3","権利者の作品・公認と誤認させる表示","×","なりすましを含む"],
+  ["c4","生成物に権利者の名前・タグを付けた投稿","×","「〇〇風」、伏せ字・ほのめかしを含む"]]],
+ ["D. データの収集・研究",[
+  ["d1","作品を含むデータセットの作成・配布・販売","×",""],
+  ["d2","汎用AIモデルの学習データとしての収集","×","法令上制限できない範囲を理解したうえでの意思表示"],
+  ["d3","学術研究・AI生成物の検出技術の開発","△","事前に要連絡"]]],
+ ["E. 生成を目的としないAI利用",[
+  ["e1","感想・解説・翻訳をAIに求める","○","絵柄の再現・プロンプト化をさせない場合に限る"],
+  ["e2","代替テキストの生成・読み上げ等","○","アクセシビリティ目的"],
+  ["e3","画像検索、無断転載やAI模倣の調査","○",""],
+  ["e4","サービスが自動で行う表示・分類の処理","○","サムネイル生成、自動タグ付け等（生成は除く）"]]],
+ ["F. 人の手による利用（生成AIを使わないものに限る）",[
+  ["f1","模写・練習","○","公開する場合は模写である旨を明記"],
+  ["f2","ファンアート・二次創作","○","別途の二次創作ガイドラインに従う"],
+  ["f3","絵柄を参考にした自分の創作","○",""]]]];
+const TERMS=[
+ ["第1条（目的）",["本規約は、対象作品を生成AIで利用することについて、権利者の意思と条件を明らかにするものです。"]],
+ ["第2条（定義）",["1. 「生成AI」とは、画像・動画・3Dモデル・文章・音声等を生成する機械学習を用いたシステムをいいます。オンラインサービス、ローカル環境、アプリに組み込まれた機能のいずれかを問いません。","2. 「入力」とは、学習、参照、変換元としての読み込み、説明文やプロンプトへの変換など、生成AIに作品のデータを与える一切の行為をいいます。","3. 「対象作品」には、作品の一部、複製物、改変物（トレース、模写、スクリーンショット、加工画像等）を含みます。入手経路は問いません（無断転載されたものを含みます）。"]],
+ ["第3条（適用範囲）",["1. 本規約は、権利者が公開・販売・頒布するすべての作品に適用されます。","2. 作品ごとに別の規約がある場合、または依頼者との間に別の取り決め（著作権の譲渡等）がある場合は、そちらが優先されます。","3. 本規約を提示したうえで販売・受注した作品については、購入者・依頼者は購入または依頼の時点で本規約に同意したものとします。","4. 本規約で禁止する行為を、第三者に依頼・指示して行わせることも禁止します。","5. 投稿先サービスの運営者が、権利者の同意した同サービスの利用規約に基づいて行う利用には、本規約は及びません。"]],
+ ["第4条（許諾の申請・問い合わせ）",["△の項目、本規約に定めのないAIでの利用、判断に迷う利用については、事前に権利者へ連絡し、メールやDM等の記録が残る方法で許諾を得てください。"]],
+ ["第5条（違反時の対応）",["1. 違反を確認した場合、権利者は生成物やモデルの削除要請、プラットフォームへの報告、その他法令に基づく措置を行うことがあります。","2. 購入者・依頼者が本規約に違反した場合、権利者は個別に与えた利用許諾を取り消すことがあります。"]],
+ ["第6条（法令との関係）",["本規約は、著作権法その他の法令で認められた利用者の権利を制限するものではありません。ただし、法令上許される利用であっても、権利者は本規約で×とした利用を望まないことを表明します。"]],
+ ["第7条（改定）",["権利者は本規約を改定することがあります。改定後の規約は公開した時点から適用します。ただし、改定前に購入・依頼されたものには購入・依頼時点の規約を、個別に得た許諾にはその内容を適用します。"]],
+ ["第8条（準拠法）",["本規約は日本法に準拠します。"]]];
+const NS="、。，．）」』】〕〉》！？・：；ー…ぁぃぅぇぉっゃゅょァィゥェォッャュョ";
+const FF='"Yu Gothic Medium","Yu Gothic",YuGothic,"Hiragino Sans",Meiryo,sans-serif';
+const W=1200,M=70,IW=W-2*M,KEY="aiLicenseMaker";
+const $=id=>document.getElementById(id),F=(px,b)=>`${b?"bold ":""}${px}px ${FF}`;
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const DEF=()=>({title:"生成AI利用規約",version:"Ver.1.0",date:today(),name:"",contact:"",target:"権利者が公開・販売・頒布するイラスト等の作品（SNS投稿、Webサイト掲載、販売物、依頼作品を含む）",url:"",special:"",marks:{},notes:{}});
+let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=DEF()}
+const ALL=ITEMS.flatMap(s=>s[1]);
+const mark=id=>S.marks[id]??ALL.find(i=>i[0]===id)[2];
+const note=id=>S.notes[id]??ALL.find(i=>i[0]===id)[3];
+const fmtDate=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||"");return m?`${+m[1]}年${+m[2]}月${+m[3]}日`:"　　年　月　日"};
+
+function wrap(ctx,text,w){
+ const out=[];
+ for(const para of String(text??"").split("\n")){
+  let line="";
+  for(const tk of para.match(/[\x21-\x7e]+|./gu)||[]){
+   if(ctx.measureText(line+tk).width<=w||NS.includes(tk)){line+=tk;continue}
+   if(ctx.measureText(tk).width>w){for(const ch of tk){if(line&&ctx.measureText(line+ch).width>w){out.push(line);line=""}line+=ch}continue}
+   out.push(line.trimEnd());line=tk===" "?"":tk;
+  }
+  out.push(line);
+ }
+ return out;
+}
+function txt(ctx,draw,s,x,y,font,al="left",col="#222"){if(draw){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline="top";ctx.fillText(s,x,y)}}
+function row(ctx,draw,y,cols,minH=0){
+ const P=12,V=8;let h=minH;
+ for(const c of cols){c.px=c.px||16.5;ctx.font=F(c.px,c.b);c.ls=wrap(ctx,c.t,c.w-2*P);c.lh=Math.round(c.px*1.45);h=Math.max(h,c.ls.length*c.lh+2*V)}
+ if(draw){
+  let x=M;ctx.textBaseline="top";
+  for(const c of cols){
+   if(c.fill){ctx.fillStyle=c.fill;ctx.fillRect(x,y,c.w,h)}
+   ctx.strokeStyle="#888";ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,c.w,h);
+   ctx.font=F(c.px,c.b);ctx.fillStyle=c.col||"#222";ctx.textAlign=c.al||"left";
+   const tx=c.al==="center"?x+c.w/2:x+P;
+   let ty=(c.top?y+V:y+(h-c.ls.length*c.lh)/2)+(c.lh-c.px)/2;
+   for(const l of c.ls){ctx.fillText(l,tx,ty);ty+=c.lh}
+   x+=c.w;
+  }
+ }
+ return y+h;
+}
+function drawP1(ctx,draw){
+ let y=40;
+ txt(ctx,draw,S.title,W/2,y,F(34,1),"center");y+=54;
+ txt(ctx,draw,`${S.version}　制定日 ${fmtDate(S.date)}`,W-M,y,F(15),"right");y+=34;
+ const info=[["対象作品",S.target],["権利者",S.name||"（未入力）"],["連絡先",S.contact||"（未入力）"]];
+ if(S.url)info.push(["規約全文",S.url]);
+ for(const [k,v] of info)y=row(ctx,draw,y,[{w:120,t:k,fill:"#f0f0f0"},{w:IW-120,t:v}]);
+ y+=14;txt(ctx,draw,"○ … 可　　× … 不可　　△ … 要相談（事前にご連絡ください）",M,y,F(15.5));y+=38;
+ const cw=[IW-462,72,390];
+ y=row(ctx,draw,y,["項目","可否","備考"].map((t,i)=>({w:cw[i],t,fill:"#f0f0f0",al:"center"})));
+ for(const [sec,items] of ITEMS){
+  y=row(ctx,draw,y,[{w:IW,t:sec,fill:"#e6e6e6",b:1}]);
+  for(const [id,t] of items)y=row(ctx,draw,y,[{w:cw[0],t},{w:cw[1],t:mark(id),px:22,al:"center"},{w:cw[2],t:note(id),px:14,col:"#444"}]);
+ }
+ y+=14;y=row(ctx,draw,y,[{w:IW,t:"特記事項",fill:"#f0f0f0"}]);
+ y=row(ctx,draw,y,[{w:IW,t:S.special||"なし",px:15,col:"#444",top:1}],64);
+ y+=26;txt(ctx,draw,"共通規約は2枚目をご覧ください。（1/2）",W/2,y,F(13),"center","#666");
+ return y+56;
+}
+function drawP2(ctx,draw){
+ let y=40;
+ txt(ctx,draw,"共通規約",W/2,y,F(34,1),"center");y+=74;
+ for(const [h,ps] of TERMS){
+  txt(ctx,draw,h,M,y,F(18,1));y+=31;
+  ctx.font=F(17);
+  for(const p of ps)for(const l of wrap(ctx,p,IW)){txt(ctx,draw,l,M,y+7,F(17));y+=31}
+  y+=22;
+ }
+ y+=20;txt(ctx,draw,`${S.title}（2/2）`,W/2,y,F(13),"center","#666");
+ return y+56;
+}
+function toText(){
+ const L=[`【${S.title}】${S.version}（制定日 ${fmtDate(S.date)}）`,`対象作品：${S.target}`,`権利者：${S.name}`,`連絡先：${S.contact}`];
+ if(S.url)L.push(`規約全文：${S.url}`);
+ L.push("","○…可　×…不可　△…要相談（事前にご連絡ください）");
+ for(const [sec,items] of ITEMS){L.push("",`■${sec}`);for(const [id,t] of items){const n=note(id);L.push(`${mark(id)} ${t}${n?`（${n}）`:""}`)}}
+ L.push("","■特記事項",S.special||"なし","","■共通規約");
+ for(const [h,ps] of TERMS)L.push(h,...ps);
+ return L.join("\n");
+}
+function render(){
+ for(const [cv,fn] of [[$("c1"),drawP1],[$("c2"),drawP2]]){
+  const ctx=cv.getContext("2d"),h=Math.ceil(fn(ctx,false));
+  cv.width=W;cv.height=h;ctx.fillStyle="#fff";ctx.fillRect(0,0,W,h);fn(ctx,true);
+ }
+ $("txt").value=toText();
+}
+function fill(){
+ document.querySelectorAll("[data-k]").forEach(e=>e.value=S[e.dataset.k]);
+ document.querySelectorAll("[data-id]").forEach(e=>e.value=mark(e.dataset.id));
+ document.querySelectorAll("[data-n]").forEach(e=>e.value=note(e.dataset.n));
+}
+const flash=m=>{$("msg").textContent=m;setTimeout(()=>$("msg").textContent="",2000)};
+const dl=(id,n)=>$(id).toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},"image/png");
+$("items").innerHTML="<tr><th>項目</th><th>可否</th><th>備考（書き換え可）</th></tr>"+ITEMS.map(([sec,items])=>`<tr><th colspan="3">${sec}</th></tr>`+items.map(([id,t])=>`<tr><td>${t}</td><td><select data-id="${id}"><option>○</option><option>×</option><option>△</option></select></td><td><input data-n="${id}"></td></tr>`).join("")).join("");
+let raf=0;
+$("f").addEventListener("input",e=>{
+ const t=e.target,d=t.dataset;
+ if(d.k)S[d.k]=t.value;else if(d.id)S.marks[d.id]=t.value;else if(d.n!=null)S.notes[d.n]=t.value;else return;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(err){}
+ clearTimeout(raf);raf=setTimeout(render,30);
+});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("dl1").onclick=()=>dl("c1","ai_license_1.png");
+$("dl2").onclick=()=>dl("c2","ai_license_2.png");
+function jpgPage(fn,s=2){
+ const c=document.createElement("canvas"),x=c.getContext("2d"),h=Math.ceil(fn(x,false));
+ c.width=W*s;c.height=h*s;x.scale(s,s);x.fillStyle="#fff";x.fillRect(0,0,W,h);fn(x,true);
+ const bin=atob(c.toDataURL("image/jpeg",0.92).split(",")[1]),jpg=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
+ return {jpg,iw:c.width,ih:c.height,w:W,h};
+}
+function makePdf(pages){
+ const enc=new TextEncoder(),parts=[],offs=[],PW=595.28,PH=841.89,f=v=>v.toFixed(2);let len=0;
+ const add=d=>{const b=typeof d==="string"?enc.encode(d):d;parts.push(b);len+=b.length};
+ const obj=(n,body)=>{offs[n]=len;add(`${n} 0 obj\n`);body();add("\nendobj\n")};
+ add("%PDF-1.4\n%âãÏÓ\n");
+ obj(1,()=>add("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>add(`<< /Type /Pages /Kids [${pages.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] /Count ${pages.length} >>`));
+ pages.forEach((p,i)=>{
+  const b=3+i*3,k=Math.min(PW/p.w,PH/p.h),dw=p.w*k,dh=p.h*k;
+  const cs=`q ${f(dw)} 0 0 ${f(dh)} ${f((PW-dw)/2)} ${f(PH-dh)} cm /Im0 Do Q`;
+  obj(b,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${b+2} 0 R >> >> /Contents ${b+1} 0 R >>`));
+  obj(b+1,()=>add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(b+2,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${p.iw} /Height ${p.ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);add(p.jpg);add("\nendstream")});
+ });
+ const xref=len,size=3+pages.length*3;
+ add(`xref\n0 ${size}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join(""));
+ add(`trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+ return new Blob(parts,{type:"application/pdf"});
+}
+$("pdf").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(makePdf([jpgPage(drawP1),jpgPage(drawP2)]));a.download="ai_license.pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$("cp").onclick=async()=>{const t=toText();try{await navigator.clipboard.writeText(t)}catch(err){const x=$("txt");x.closest("details").open=true;x.select();document.execCommand("copy")}flash("コピーしました")};
+$("rs").onclick=()=>{if(!confirm("入力内容を初期値に戻しますか？"))return;S=DEF();try{localStorage.removeItem(KEY)}catch(err){}fill();render()};
+fill();render();
+</script>
+</body></html>
